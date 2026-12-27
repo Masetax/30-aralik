@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>30 Aralık</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="mood-dim">
+
+  <div id="heartsLayer" class="hearts-layer" aria-hidden="true"></div>
+
+  <!-- GEÇİŞ PERDESİ -->
+  <div id="sceneTransition" class="scene-transition" aria-hidden="true">
+    <div class="scene-transition-inner">
+      <span>30.12.2025</span>
+      <strong>İyi ki denk gelmişiz</strong>
+    </div>
+  </div>
+
+  <!-- 1. GİRİŞ EKRANI -->
+  <div id="introScreen" class="intro-screen">
+    <video id="introVideo" class="intro-bg-video" autoplay muted loop playsinline>
+      <source src="videos/giris.mp4" type="video/mp4">
+    </video>
+    <div class="intro-video-overlay" aria-hidden="true"></div>
+    <div class="intro-grain" aria-hidden="true"></div>
+
+    <div id="gameArena" class="game-arena" aria-label="Giriş oyunu"></div>
+
+    <div class="guns-card">
+      <div class="guns-topbar">
+        <span class="guns-dot"></span>
+        <span class="guns-handle">@30.12.2025</span>
+        <span class="guns-time">15:00</span>
+      </div>
+
+      <div class="guns-identity">
+        <div class="intro-photo-wrap">
+          <img src="images/giris.jpeg" alt="Biz" class="intro-photo" onerror="this.style.display='none'">
+        </div>
+        <div class="guns-title-group">
+          <p class="guns-eyebrow">senin için</p>
+          <h1>Küçük bir sayfa</h1>
+          <p class="intro-copy">Şarkı eşliğinde etrafta süzülen 12 kalbi yakala.</p>
+        </div>
+      </div>
+
+      <div class="game-hud">
+        <span id="gameScore">0 / 12</span>
+        <div class="game-bar"><i id="gameBarFill"></i></div>
+      </div>
+
+      <div id="introAudioWidget" class="spotify-card intro-center-player needs-tap">
+        <div id="introAudioToggle" class="spotify-main" role="button" tabindex="0" aria-label="Klip sesini aç">
+          <div id="introVinylDisc" class="spotify-vinyl">
+            <span class="spotify-vinyl-center">♥</span>
+          </div>
+          <div class="spotify-info">
+            <span id="introAudioStatus" class="spotify-badge">Sesi açmak için dokun</span>
+            <strong>Motive</strong>
+            <small>HANIMEFENDİ</small>
+          </div>
+          <span id="introPlayIcon" class="spotify-play-btn" aria-hidden="true">▶</span>
+        </div>
+        <div class="spotify-vol-row">
+          <span id="introVolumeIcon" class="spotify-vol-icon" aria-hidden="true">×</span>
+          <input id="introVolumeSlider" type="range" min="0" max="100" value="0" aria-label="Video ses seviyesi">
+        </div>
+      </div>
+
+      <button id="enterBtn" class="btn intro-btn disabled" type="button" disabled>
+        Kalpleri topla
+      </button>
+    </div>
+
+    <div class="intro-marquee" aria-hidden="true">
+      <div class="intro-marquee-track">
+        <span>seni çok seviyorum</span><span>♥</span><span>seni çok seviyorum</span><span>♥</span>
+        <span>seni çok seviyorum</span><span>♥</span><span>seni çok seviyorum</span><span>♥</span>
+        <span>seni çok seviyorum</span><span>♥</span><span>seni çok seviyorum</span><span>♥</span>
+        <span>seni çok seviyorum</span><span>♥</span><span>seni çok seviyorum</span><span>♥</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. ANA SAYFA -->
+  <main id="mainSite" class="container hidden">
+
+    <div class="top-actions">
+      <button id="moodToggle" class="mood-btn" type="button" aria-label="Tema tonunu değiştir">
+        <span class="mood-dot" aria-hidden="true"></span>
+        <span id="moodLabel">Açık</span>
+      </button>
+    </div>
+
+    <header class="hero editorial-frame">
+      <p class="eyebrow">30.12.2025 · 15:00'dan beri</p>
+      <h1>İyi ki denk gelmişiz</h1>
+      <p class="subtitle">Büyük cümleler kurmayacağım, sadece şu anı buraya bırakmak istedim.</p>
+    </header>
+
+    <div class="divider" aria-hidden="true"><span>♥</span></div>
+
+    <section class="ticket-wrap">
+      <div class="ticket-card">
+        <div class="ticket-main">
+          <span class="ticket-kicker">30 ARALIK</span>
+          <strong>30.12.2025</strong>
+          <small>15:00</small>
+        </div>
+        <div class="ticket-perf" aria-hidden="true"></div>
+        <div class="ticket-stub">
+          <span>NO.</span>
+          <strong>001</strong>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true"><span>✦</span></div>
+
+    <section class="counter-card">
+      <div class="counter-grid">
+        <div><span id="days">0</span><small>gün</small></div>
+        <div><span id="hours">0</span><small>saat</small></div>
+        <div><span id="minutes">0</span><small>dakika</small></div>
+        <div><span id="seconds">0</span><small>saniye</small></div>
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true"><span>♥</span></div>
+
+    <section class="gallery">
+      <div class="polaroid-stack">
+        <div class="polaroid p-left">
+          <img src="images/foto1.jpeg" alt="" onerror="this.parentElement.classList.add('img-missing')">
+        </div>
+        <div class="polaroid p-right">
+          <img src="images/foto2.jpeg" alt="" onerror="this.parentElement.classList.add('img-missing')">
+        </div>
+      </div>
+
+      <div class="film-strip" aria-label="Mini kareler">
+        <div class="film-frame"><img src="images/foto1.jpeg" alt="" onerror="this.style.opacity='0'"></div>
+        <div class="film-frame"><img src="images/foto2.jpeg" alt="" onerror="this.style.opacity='0'"></div>
+        <div class="film-frame"><img src="images/foto3.jpeg" alt="" onerror="this.parentElement.style.display='none'"></div>
+        <div class="film-frame"><img src="images/foto4.jpeg" alt="" onerror="this.parentElement.style.display='none'"></div>
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true"><span>✦</span></div>
+
+    <section class="note-section wrapped-section">
+      <div class="wrapped-card">
+        <div class="wrapped-topbar">
+          <span class="wrapped-pill">BİZİM ÖZETİMİZ</span>
+          <span class="wrapped-date">30.12 · 15:00</span>
+        </div>
+
+        <p class="wrapped-kicker">EN ÇOK TEKRARLANAN AN</p>
+        <h2 class="wrapped-headline">Seninle başlayan her gün</h2>
+
+        <div class="wrapped-rows">
+          <div class="wrapped-row">
+            <span>01</span>
+            <div>
+              <strong>İlk kıvılcım</strong>
+              <p>30 Aralık saat 15:00’te sıradan bir günün en güzel yere dönüşmesi.</p>
+            </div>
+          </div>
+          <div class="wrapped-row">
+            <span>02</span>
+            <div>
+              <strong>En sevilen parça</strong>
+              <p>Kalabalığın içinde bile sadece ikimizin duyduğu o sessiz uyum.</p>
+            </div>
+          </div>
+          <div class="wrapped-row">
+            <span>03</span>
+            <div>
+              <strong>Yılın sonucu</strong>
+              <p>İyi ki varsın; tüm sayfalardan en çok senin adın yakıştı.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="wrapped-progress" aria-hidden="true">
+          <i style="width: 100%;"></i>
+        </div>
+
+        <div class="wrapped-actions">
+          <button id="noteBtn" class="wrapped-btn" type="button">Notu gizle</button>
+        </div>
+
+        <div id="secretNote" class="wrapped-note">
+          <p>“Bazı anlar geçmiyor, sadece içine yerleşiyor. Bu yılın en gerçek cümlesi sensin.”</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true"><span>♥</span></div>
+
+    <section id="bookLockSection" class="poetry-launcher">
+      <h2>Şiir defteri</h2>
+      <p class="subtitle">Dört hane.</p>
+
+      <form id="bookPasswordForm" class="password-box">
+        <input
+          type="password"
+          id="bookPasswordInput"
+          inputmode="numeric"
+          maxlength="4"
+          placeholder="••••"
+          autocomplete="off"
+          required
+        >
+        <button type="submit" class="btn">Aç</button>
+      </form>
+      <p id="passwordError" class="password-error hidden">O değildi.</p>
+    </section>
+
+    <footer class="closing-note">
+      <p>Her şeyin başı, sonu ve en sevdiğim yeri.</p>
+      <span>30.12</span>
+    </footer>
+
+    <!-- 3. TAM EKRAN ŞİİR DEFTERİ -->
+    <section id="flipbookSection" class="flipbook-section hidden">
+      <div class="flipbook-header">
+        <h2>Şiir defteri</h2>
+        <button id="closeBookBtn" class="btn-outline" type="button">Ana Sayfaya Dön</button>
+      </div>
+
+      <div class="flipbook-toolbar">
+        <button id="prevPage" class="btn-outline" type="button">←</button>
+        <span id="pageIndicator">1 / 200</span>
+        <button id="nextPage" class="btn-outline" type="button">→</button>
+      </div>
+
+      <div class="flipbook-stage">
+        <div id="book"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4. MÜZİK & SAĞ ALT SPOTIFY KARTI -->
+  <audio id="bgMusic" src="audio/sarki.mp3" loop preload="auto"></audio>
+
+  <div id="vinylWidget" class="spotify-card corner-player hidden paused">
+    <div id="vinylToggle" class="spotify-main" role="button" tabindex="0" aria-label="Müziği oynat veya durdur">
+      <div id="vinylDisc" class="spotify-vinyl">
+        <span class="spotify-vinyl-center">♥</span>
+      </div>
+      <div class="spotify-info">
+        <span id="vinylStatus" class="spotify-badge">Duraklatıldı</span>
+        <strong>Motive</strong>
+        <small>Yüce Aşk</small>
+      </div>
+      <span id="mainPlayIcon" class="spotify-play-btn" aria-hidden="true">▶</span>
+    </div>
+    <div class="spotify-vol-row">
+      <span id="volumeIcon" class="spotify-vol-icon" aria-hidden="true">♪</span>
+      <input id="volumeSlider" type="range" min="0" max="100" value="45" aria-label="Ses seviyesi">
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
